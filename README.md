@@ -17,7 +17,7 @@ It does **not** patch `MessageStore`, use `MutationObserver`, or modify any Disc
 
 ## Install
 
-1. Install [BetterDiscord](https://betterdiscord.com/).
+1. Install [BetterDiscord](https://betterdiscord.app/).
 2. Download [`HideBlockedAndIgnoredMessages.plugin.js`](./HideBlockedAndIgnoredMessages.plugin.js).
 3. Place the file in:
    - Windows: `%APPDATA%\BetterDiscord\plugins`
