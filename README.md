@@ -1,40 +1,42 @@
 # Hide Blocked and Ignored Messages
 
-一個只做 CSS 隱藏的 BetterDiscord plugin，用來把「已封鎖 / 已忽略」的訊息列、系統提示列，以及回覆預覽欄一併隱藏。
+A BetterDiscord plugin that hides message rows, system notices, and reply previews for blocked and ignored users.
 
 ## Features
 
-- 隱藏 `messageGroupBlocked` / `messageGroupIgnored` 這類訊息容器
-- 隱藏 `blockedSystemMessage` / `ignoredSystemMessage` 這類系統訊息
-- 隱藏回覆到「已被封鎖或忽略的訊息」時所顯示的 reply preview
-- 連同整個訊息外層容器一併隱藏，避免只消失文字、留下一塊空白
+- Hides `messageGroupBlocked` and `messageGroupIgnored` message containers
+- Hides `blockedSystemMessage` and `ignoredSystemMessage` system messages
+- Hides reply previews when the original message belongs to a blocked or ignored user
+- Hides the entire message wrapper, preventing text-only hiding that leaves an empty space
+- Uses CSS only, without modifying Discord's data layer
 
 ## How it works
 
-這個 plugin 只使用 BetterDiscord 的 `DOM.addStyle()` 注入 CSS。  
-它**不會**修改 `MessageStore`、`MutationObserver` 或任何 Discord 內部資料，因此不會影響歷史訊息載入。
+This plugin injects CSS through BetterDiscord's `DOM.addStyle()`.
+It does **not** patch `MessageStore`, use `MutationObserver`, or modify any Discord internal data, so it does not affect loading historical messages.
 
 ## Install
 
-1. 安裝 [BetterDiscord](https://betterdiscord.com/).
-2. 下載 [`HideBlockedAndIgnoredMessages.plugin.js`](./HideBlockedAndIgnoredMessages.plugin.js).
-3. 將檔案放到：
+1. Install [BetterDiscord](https://betterdiscord.com/).
+2. Download [`HideBlockedAndIgnoredMessages.plugin.js`](./HideBlockedAndIgnoredMessages.plugin.js).
+3. Place the file in:
    - Windows: `%APPDATA%\BetterDiscord\plugins`
-4. 重新載入 Discord（`Ctrl + R`）。
-5. 在 **BetterDiscord → Plugins** 中啟用 **`Hide Blocked and Ignored Messages`**。
+4. Reload Discord (`Ctrl + R`).
+5. Enable **`Hide Blocked and Ignored Messages`** in **BetterDiscord → Plugins**.
 
 ## Usage
 
-啟用後不需要額外設定。  
-只要訊息或回覆 preview 符合已封鎖／已忽略的 class，就會被自動隱藏。
+No additional configuration is required.
+Any message row or reply preview that matches the blocked or ignored selectors is hidden automatically.
 
 ## Limitations
 
-- 依賴 Discord 目前使用的 CSS class 名稱與 `:has()` selector。
-- 如果 Discord 未來更改這些 class 或 DOM 結構，plugin 可能需要更新 selector。
-- 這個 plugin 只隱藏 UI，不會刪除訊息內容。
+- Relies on the current CSS class names and the `:has()` selector.
+- Future Discord updates may require the selectors to be updated.
+- This plugin hides UI elements only; it does not delete messages or modify Discord data.
 
 ## Compatibility
 
 - BetterDiscord
-- Discord desktop / web client
+- Discord desktop client
+- Discord web client
