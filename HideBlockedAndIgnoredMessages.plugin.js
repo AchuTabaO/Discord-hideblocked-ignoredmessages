@@ -2,7 +2,7 @@
  * @name Hide Blocked and Ignored Messages
  * @author Achu
  * @description CSS-only hiding of blocked and ignored message rows and their wrappers.
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 const STYLE_ID = "HideBlockedAndIgnoredMessages";
@@ -16,7 +16,7 @@ module.exports = class HideBlockedAndIgnoredMessages {
             [class*="messageGroupIgnored"],
             [class*="blockedSystemMessage"],
             [class*="ignoredSystemMessage"],
-            [class*="repliedMessage_"]:has([class*="repliedTextPlaceholder_"]),
+            li[class^="messageListItem_"]:has([class^="repliedTextPlaceholder_"]):not(:has([class^="repliedTextContentIcon_"])),
             [role="article"]:has([class*="blockedSystemMessage_"]),
             [role="article"]:has([class*="ignoredSystemMessage_"]),
             [role="article"]:has([class*="blockedMessageText_"]),
