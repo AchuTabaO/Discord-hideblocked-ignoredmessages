@@ -1,19 +1,23 @@
 # Hide Blocked and Ignored Messages
 
-A BetterDiscord plugin that hides message rows, system notices, and reply previews for blocked and ignored users.
+A BetterDiscord plugin that hides blocked message system rows and normal messages whose reply references an ignored message.
 
 ## Features
 
-- Hides `messageGroupBlocked` and `messageGroupIgnored` message containers
-- Hides `blockedSystemMessage` and `ignoredSystemMessage` system messages
-- Hides reply previews when the original message belongs to a blocked or ignored user
-- Hides the entire message wrapper, preventing text-only hiding that leaves an empty space
-- Uses CSS only, without modifying Discord's data layer
+- Hides blocked-message system rows from the message list.
+- Hides the entire reply row when its referenced message is displayed as **Ignored message**.
+- Avoids hiding normal replies from people who are not blocked or ignored.
+- Detects the current Discord language through Discord's i18n module.
+- Includes fallback translations for Discord's current supported languages.
+- Hides entire message rows instead of only removing their text, preventing leftover blank blocks.
 
 ## How it works
 
-This plugin injects CSS through BetterDiscord's `DOM.addStyle()`.
-It does **not** patch `MessageStore`, use `MutationObserver`, or modify any Discord internal data, so it does not affect loading historical messages.
+Blocked-message rows are matched with the `blockedSystemMessage` class and hidden with a CSS `:has()` selector.
+
+For reply previews, a `MutationObserver` watches rendered message rows. When a reply placeholder exactly matches the localized **Ignored message** string, the plugin tags that row and CSS hides the row. Discord's current translation is read from the message module using the i18n key `G7p6v/`; fallback text is used if that module is unavailable.
+
+The plugin only changes the rendered UI. It does not patch `MessageStore` or alter Discord's message data.
 
 ## Install
 
@@ -22,18 +26,18 @@ It does **not** patch `MessageStore`, use `MutationObserver`, or modify any Disc
 3. Place the file in:
    - Windows: `%APPDATA%\BetterDiscord\plugins`
 4. Reload Discord (`Ctrl + R`).
-5. Enable **`Hide Blocked and Ignored Messages`** in **BetterDiscord → Plugins**.
+5. Enable **Hide Blocked and Ignored Messages** in **BetterDiscord → Plugins**.
 
 ## Usage
 
-No additional configuration is required.
-Any message row or reply preview that matches the blocked or ignored selectors is hidden automatically.
+No additional configuration is required. Blocked system rows and replies to ignored messages are hidden automatically.
 
 ## Limitations
 
-- Relies on the current CSS class names and the `:has()` selector.
-- Future Discord updates may require the selectors to be updated.
-- This plugin hides UI elements only; it does not delete messages or modify Discord data.
+- Depends on Discord's current CSS class names and `:has()` support.
+- Depends on Discord's current i18n key for **Ignored message**.
+- If a normal reply preview contains exactly the same text as the ignored-message placeholder, that reply row can be hidden incorrectly. This is rare because the placeholder is normally rendered only for inaccessible messages.
+- Future Discord updates may require selector or i18n-key updates.
 
 ## Compatibility
 
