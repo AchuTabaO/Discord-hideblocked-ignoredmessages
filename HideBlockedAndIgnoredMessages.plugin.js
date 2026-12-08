@@ -1,8 +1,10 @@
 /**
  * @name Hide Blocked and Ignored Messages
+ * @displayName Hide Blocked and Ignored Messages
  * @author Achu
  * @description Hide blocked system rows and the reply context bar for ignored or blocked messages across multiple languages.
  * @version 1.0.6
+ * @source https://github.com/AchuTabaO/Discord-hideblocked-ignoredmessages
  */
 
 const STYLE_ID = "HideBlockedAndIgnoredMessages";
