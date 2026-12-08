@@ -10,9 +10,13 @@ const STYLE_ID = "HideBlockedAndIgnoredMessages";
 
 const IGNORED_TEXTS = new Set([
   "忽略訊息",
+  "已封鎖的訊息",
   "Ignored message",
+  "Blocked message",
   "無視したメッセージ",
+  "メッセージがブロックされました",
   "무시된 메시지",
+  "차단된 메시지",
 ]);
 
 module.exports = class HideBlockedAndIgnoredMessages {
